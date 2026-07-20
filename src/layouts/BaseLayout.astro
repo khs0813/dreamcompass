@@ -18,6 +18,7 @@ const { title, description, canonical, image = '/og-default.png', type = 'websit
 const site = Astro.site ?? new URL(siteConfig.fallbackUrl);
 const canonicalUrl = new URL(canonical ?? Astro.url.pathname, site);
 const imageUrl = new URL(image, site);
+const rssUrl = new URL('/rss.xml', site);
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 const naverVerification = import.meta.env.PUBLIC_NAVER_SITE_VERIFICATION;
 const gaId = import.meta.env.PUBLIC_GA_ID;
@@ -61,6 +62,7 @@ const structured = [
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} RSS`} href={rssUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />

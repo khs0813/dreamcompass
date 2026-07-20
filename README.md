@@ -38,9 +38,10 @@ Publish Directory: ./dist
 커스텀 도메인을 연결한 뒤 환경변수를 설정하고 재배포합니다.
 
 ```env
-SITE_URL=https://www.example.com
+SITE_URL=https://dreamsignal.co.kr
 PUBLIC_GOOGLE_SITE_VERIFICATION=google-search-console-token
 PUBLIC_NAVER_SITE_VERIFICATION=naver-search-advisor-token
+PUBLIC_GA_ID=G-XXXXXXXXXX
 ```
 
 선택 환경변수는 `.env.example`을 참고하십시오.

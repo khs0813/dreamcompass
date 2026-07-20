@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const site = process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://dream-compass.onrender.com';
+const site = process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'https://dreamsignal.co.kr';
 
 export default defineConfig({
   site,
