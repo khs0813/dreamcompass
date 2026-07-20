@@ -3,7 +3,14 @@ import { siteConfig } from '../config';
 import categories from '../data/categories.json';
 import dreams from '../data/dreams.json';
 
-const staticPaths = ['/', '/dream/', '/about/', '/privacy/'];
+const lastmod = '2026-07-20';
+
+const staticRoutes = [
+  { path: '/', changefreq: 'weekly', priority: '1' },
+  { path: '/dream/', changefreq: 'weekly', priority: '0.9' },
+  { path: '/about/', changefreq: 'monthly', priority: '0.4' },
+  { path: '/privacy/', changefreq: 'yearly', priority: '0.2' }
+];
 
 const escapeXml = (value: string) =>
   value
@@ -15,14 +22,27 @@ const escapeXml = (value: string) =>
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL(siteConfig.fallbackUrl);
-  const paths = [
-    ...staticPaths,
-    ...categories.map((category) => `/category/${category.slug}/`),
-    ...dreams.map((dream) => `/dream/${dream.slug}/`)
+  const routes = [
+    ...staticRoutes,
+    ...categories.map((category) => ({
+      path: `/category/${category.slug}/`,
+      changefreq: 'weekly',
+      priority: '0.8'
+    })),
+    ...dreams.map((dream) => ({
+      path: `/dream/${dream.slug}/`,
+      changefreq: 'monthly',
+      priority: '0.7'
+    }))
   ];
 
-  const urls = paths
-    .map((path) => `  <url><loc>${escapeXml(new URL(path, base).href)}</loc></url>`)
+  const urls = routes
+    .map((route) => `  <url>
+    <loc>${escapeXml(new URL(route.path, base).href)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${route.changefreq}</changefreq>
+    <priority>${route.priority}</priority>
+  </url>`)
     .join('\n');
 
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
