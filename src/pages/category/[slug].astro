@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DreamCard from '../../components/DreamCard.astro';
+import AdFitSlot from '../../components/AdFitSlot.astro';
 import dreams from '../../data/dreams.json';
 import categories from '../../data/categories.json';
 export function getStaticPaths(){ return categories.map((category)=>({params:{slug:category.slug},props:{category}})); }
 const { category } = Astro.props;
 const items = dreams.filter((dream)=>dream.category===category.slug);
+const firstItems = items.slice(0, 4);
+const remainingItems = items.slice(4);
 const jsonLd = [
   {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
     {'@type':'ListItem',position:1,name:'홈',item:new URL('/',Astro.site).href},
@@ -15,8 +18,12 @@ const jsonLd = [
   {'@context':'https://schema.org','@type':'ItemList',name:category.name,itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,name:`${item.name} 꿈해몽`,url:new URL(`/dream/${item.slug}/`,Astro.site).href}))}
 ];
 ---
-<BaseLayout title={`${category.name}: 대표 꿈 9가지 상황별 해석 | 꿈결사전`} description={`${category.description} ${items.map((item)=>item.name).slice(0,5).join(', ')} 등 9개 대표 상징을 상황별로 살펴보세요.`} jsonLd={jsonLd}>
+<BaseLayout title={`${category.name}: 대표 꿈 9가지 상황별 해석 | 꿈결사전`} description={`${category.description} ${items.map((item)=>item.name).slice(0,5).join(', ')} 등 9개 대표 상징을 상황별로 살펴보세요.`} jsonLd={jsonLd} pageType="category" categorySlug={category.slug}>
   <header class="page-head"><div class="shell"><nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/dream/">꿈 사전</a><span>›</span><span>{category.name}</span></nav><span class="eyebrow">{items.length}개 핵심 상징</span><h1>{category.emoji} {category.name}</h1><p>{category.description} 상징 하나보다 꿈에서 느낀 감정과 내가 취한 행동을 함께 확인하면 현재 상황과 연결하기 쉽습니다.</p></div></header>
-  <section class="section"><div class="shell"><div class="grid grid-3">{items.map((dream)=><DreamCard dream={dream} categoryName={category.name} />)}</div></div></section>
+  <section class="section"><div class="shell">
+    <div class="grid grid-3">{firstItems.map((dream)=><DreamCard dream={dream} categoryName={category.name} categorySlug={category.slug} analyticsEvent="category_dream_click" />)}</div>
+    <AdFitSlot placement="category.mid" />
+    <div class="grid grid-3">{remainingItems.map((dream)=><DreamCard dream={dream} categoryName={category.name} categorySlug={category.slug} analyticsEvent="category_dream_click" />)}</div>
+  </div></section>
   <section class="section soft"><div class="shell"><article class="card"><h2>이 카테고리를 읽는 방법</h2><p>같은 상징도 편안했는지 두려웠는지에 따라 의미가 달라질 수 있습니다. 먼저 감정, 다음으로 행동, 마지막으로 최근 현실의 변화를 연결해 보세요.</p></article></div></section>
 </BaseLayout>

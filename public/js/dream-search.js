@@ -41,6 +41,9 @@
         } else {
           lastItems.forEach((item) => {
             const link = document.createElement('a'); link.className = 'search-result'; link.href = `/dream/${item.slug}/`;
+            link.dataset.analyticsEvent = 'search_result_click';
+            link.dataset.dreamSlug = item.slug;
+            link.dataset.categorySlug = item.category;
             const icon = document.createElement('span'); icon.className = 'search-result-icon'; icon.setAttribute('aria-hidden','true'); icon.textContent = item.emoji;
             const body = document.createElement('span');
             const strong = document.createElement('strong'); strong.textContent = `${item.name} 꿈해몽`;

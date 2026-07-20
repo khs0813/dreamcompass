@@ -1,0 +1,42 @@
+---
+import { getAdFitSlotData, type AdFitPlacement } from '../config/adfit';
+
+interface Props {
+  placement: AdFitPlacement;
+  enabled?: boolean;
+  className?: string;
+}
+
+const { placement, enabled = true, className = '' } = Astro.props;
+const slot = getAdFitSlotData(placement);
+const shouldRender = Boolean(enabled && slot?.enabled);
+const mobile = slot?.mobile ?? slot?.desktop;
+const desktop = slot?.desktop ?? slot?.mobile;
+const style = slot && mobile && desktop
+  ? `--adfit-mobile-width:${mobile.width}px;--adfit-mobile-height:${mobile.height}px;--adfit-desktop-width:${desktop.width}px;--adfit-desktop-height:${desktop.height}px;`
+  : undefined;
+---
+{shouldRender && slot && mobile && desktop ? (
+  <aside
+    class:list={[
+      'adfit-slot',
+      className,
+      { 'adfit-slot--side': slot.isSideRail, 'adfit-slot--side-replaceable': slot.isSideRailReplaceable }
+    ]}
+    aria-label="광고"
+    data-adfit-slot
+    data-ad-placement={slot.placement}
+    data-ad-page-type={slot.pageType}
+    data-ad-mobile-unit={slot.mobile?.unit}
+    data-ad-mobile-width={slot.mobile?.width}
+    data-ad-mobile-height={slot.mobile?.height}
+    data-ad-desktop-unit={slot.desktop?.unit}
+    data-ad-desktop-width={slot.desktop?.width}
+    data-ad-desktop-height={slot.desktop?.height}
+    data-ad-side-slot={slot.isSideRail ? 'true' : undefined}
+    style={style}
+  >
+    <span class="adfit-slot__label">광고</span>
+    <div class="adfit-slot__frame" data-adfit-frame></div>
+  </aside>
+) : null}

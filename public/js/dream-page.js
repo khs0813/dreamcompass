@@ -2,6 +2,7 @@
   const root = document.querySelector('[data-dream-page]');
   if (!root) return;
   const dream = { slug: root.dataset.slug, name: root.dataset.name, emoji: root.dataset.emoji, path: location.pathname };
+  window.dreamAnalytics?.track?.('dream_detail_view', { dream_slug: dream.slug, category_slug: root.dataset.category });
   const bookmarkKey = 'dream-compass:bookmarks:v1';
   const recentKey = 'dream-compass:recent:v1';
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };

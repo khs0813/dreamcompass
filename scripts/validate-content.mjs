@@ -13,7 +13,10 @@ for (const dream of dreams) {
   if (!categorySlugs.has(dream.category)) errors.push(`Unknown category on ${dream.slug}`);
   if (!Array.isArray(dream.scenarios) || dream.scenarios.length < 4) errors.push(`${dream.slug} needs four scenarios`);
   if (!Array.isArray(dream.questions) || dream.questions.length < 3) errors.push(`${dream.slug} needs three questions`);
+  if (dream.adLayout && !['standard', 'long'].includes(dream.adLayout)) errors.push(`${dream.slug} has invalid adLayout`);
+  if (dream.adLayout === 'long' && (!Array.isArray(dream.faqs) || dream.faqs.length < 3)) errors.push(`${dream.slug} long adLayout requires three custom faqs`);
 }
 for (const dream of dreams) for (const related of dream.related || []) if (!slugs.has(related)) errors.push(`${dream.slug} related slug missing: ${related}`);
+for (const dream of dreams) for (const related of dream.crossRelated || []) if (!slugs.has(related)) errors.push(`${dream.slug} crossRelated slug missing: ${related}`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log(`Validated ${dreams.length} dream entries across ${categories.length} categories`);

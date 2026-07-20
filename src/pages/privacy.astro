@@ -1,7 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="개인정보와 브라우저 저장 안내 | 꿈결사전" description="꿈결사전의 localStorage 사용, 선택형 GA4, 저장 목록과 최근 본 꿈 데이터를 삭제하는 방법을 안내합니다.">
+<BaseLayout title="개인정보와 브라우저 저장 안내 | 꿈결사전" description="꿈결사전의 localStorage 사용, 선택형 분석 도구, 광고와 쿠키, 저장 목록과 최근 본 꿈 데이터를 삭제하는 방법을 안내합니다." pageType="privacy">
   <header class="page-head"><div class="shell"><h1>개인정보와 저장 안내</h1><p>저장 목록과 최근 본 꿈은 기본적으로 서버가 아닌 현재 브라우저 안에서 처리됩니다.</p></div></header>
-  <article class="shell prose" style="padding-bottom:4rem"><h2>기기에 저장되는 항목</h2><ul><li>저장한 꿈해몽</li><li>최근 본 꿈 페이지</li></ul><p>이 데이터는 localStorage에 저장되며 같은 기기와 같은 브라우저에서만 사용할 수 있습니다. 브라우저 데이터 삭제, 시크릿 모드 종료, 기기 변경 시 사라질 수 있습니다.</p><h2>분석 도구</h2><p>운영자가 <code>PUBLIC_GA_ID</code> 환경변수를 설정한 경우에만 Google Analytics 4 스크립트가 포함됩니다. 사용하지 않으려면 값을 비워 두세요.</p><h2>삭제</h2><p>저장한 꿈은 저장 목록 페이지에서 비울 수 있습니다. 최근 본 꿈은 브라우저 데이터 삭제 시 함께 사라집니다.</p><h2>민감한 정보</h2><p>검색어에 주민등록번호, 계좌번호, 비밀번호, 건강정보처럼 민감한 개인정보를 입력하지 않는 것을 권장합니다.</p></article>
+  <article class="shell prose" style="padding-bottom:4rem">
+    <p class="note">최종 수정일: 2026-07-20</p>
+    <h2>기기에 저장되는 항목</h2>
+    <ul><li>저장한 꿈해몽</li><li>최근 본 꿈 페이지</li></ul>
+    <p>이 데이터는 localStorage에 저장되며 같은 기기와 같은 브라우저에서만 사용할 수 있습니다. 브라우저 데이터 삭제, 시크릿 모드 종료, 기기 변경 시 사라질 수 있습니다.</p>
+    <h2>분석 도구</h2>
+    <p>사이트 이용 흐름과 오류 상태를 확인하기 위해 Google Analytics 4를 사용할 수 있습니다. 분석 이벤트에는 검색어 원문, 저장 목록 전체 값, 사용자를 식별할 수 있는 값이 포함되지 않도록 제한합니다.</p>
+    <h2>광고 및 쿠키</h2>
+    <p>본 사이트는 광고 게재와 성과 측정을 위해 카카오 AdFit을 사용할 수 있습니다. 이 과정에서 카카오 및 사이트 운영자는 광고 품질 향상을 위해 브라우저에서 생성되는 익명화된 인터넷 사용 정보와 쿠키 등 유사 기술을 수집·활용할 수 있습니다. 이용자는 브라우저 설정에서 쿠키 저장을 제한하거나 기존 쿠키를 삭제할 수 있습니다.</p>
+    <ul>
+      <li><a href="https://adfit.kakao.com/web/html/use_kakao.html" rel="noopener noreferrer">카카오 AdFit 운영정책</a></li>
+      <li><a href="https://adfit.kakao.com/web/html/stipulation_kakao.html" rel="noopener noreferrer">카카오 AdFit 이용약관</a></li>
+      <li><a href="https://www.kakao.com/policy/privacy" rel="noopener noreferrer">카카오 개인정보 처리방침</a></li>
+    </ul>
+    <h2>삭제</h2>
+    <p>저장한 꿈은 저장 목록 페이지에서 비울 수 있습니다. 최근 본 꿈은 브라우저 데이터 삭제 시 함께 사라집니다.</p>
+    <h2>민감한 정보</h2>
+    <p>검색어에 주민등록번호, 계좌번호, 비밀번호, 건강정보처럼 민감한 개인정보를 입력하지 않는 것을 권장합니다.</p>
+  </article>
 </BaseLayout>

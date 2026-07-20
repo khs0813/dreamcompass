@@ -1,7 +1,13 @@
 ---
-const { dream, categoryName = '', featured = false } = Astro.props;
+const { dream, categoryName = '', categorySlug = dream.category, featured = false, analyticsEvent = '' } = Astro.props;
 ---
-<a class:list={['dream-card', { featured }]} href={`/dream/${dream.slug}/`}>
+<a
+  class:list={['dream-card', { featured }]}
+  href={`/dream/${dream.slug}/`}
+  data-analytics-event={analyticsEvent || undefined}
+  data-dream-slug={dream.slug}
+  data-category-slug={categorySlug}
+>
   <span class="dream-card-icon" aria-hidden="true">{dream.emoji}</span>
   <span class="dream-card-body">
     <span class="dream-card-meta">{categoryName}</span>

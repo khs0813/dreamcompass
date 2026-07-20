@@ -46,6 +46,8 @@ PUBLIC_GA_ID=G-XXXXXXXXXX
 
 선택 환경변수는 `.env.example`을 참고하십시오.
 
+Kakao AdFit 광고는 기본 비활성 상태입니다. 광고단위 ID는 소스에 커밋하지 말고 Render 환경변수에 `PUBLIC_ADFIT_*` 값으로 입력한 뒤 재빌드해야 합니다. 배치와 운영 기준은 `docs/adfit-monetization.md`를 참고하십시오.
+
 ## 콘텐츠 수정
 
 - 꿈 데이터: `src/data/dreams.json`

@@ -2,18 +2,24 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DreamSearch from '../../components/DreamSearch.astro';
 import DreamCard from '../../components/DreamCard.astro';
+import AdFitSlot from '../../components/AdFitSlot.astro';
 import dreams from '../../data/dreams.json';
 import categories from '../../data/categories.json';
 ---
-<BaseLayout title="꿈해몽 사전 전체 목록: 72개 꿈 상징 | 꿈결사전" description="동물, 사람, 몸과 감정, 자연, 장소, 물건, 사건, 미스터리로 나눈 72개 꿈해몽 상징을 가나다와 주제별로 찾아보세요.">
+<BaseLayout title="꿈해몽 사전 전체 목록: 72개 꿈 상징 | 꿈결사전" description="동물, 사람, 몸과 감정, 자연, 장소, 물건, 사건, 미스터리로 나눈 72개 꿈해몽 상징을 가나다와 주제별로 찾아보세요." pageType="directory">
   <header class="page-head"><div class="shell"><nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span>꿈 사전</span></nav><span class="eyebrow">정적 페이지 72개</span><h1>꿈해몽 사전 전체 목록</h1><p>검색창에 단어를 입력하거나 8개 주제별 목록에서 꿈에 가장 가까운 상징을 선택하세요. 모든 페이지는 감정과 현실 맥락을 함께 돌아보도록 구성했습니다.</p></div></header>
   <div class="shell"><DreamSearch compact={true} heading="꿈 상징 빠르게 찾기" /></div>
+  <div class="shell"><AdFitSlot placement="directory.afterSearch" /></div>
   <section class="section">
     <div class="shell">
       <nav class="alpha-links" aria-label="카테고리 바로가기">{categories.map((category)=><a href={`#${category.slug}`} title={category.name}>{category.emoji}</a>)}</nav>
-      {categories.map((category) => {
+      {categories.map((category, index) => {
         const items = dreams.filter((dream)=>dream.category===category.slug);
-        return <section class="category-section" id={category.slug}><div class="section-head"><div><h2><span aria-hidden="true">{category.emoji}</span>{category.name}</h2><p>{category.description}</p></div><a class="text-link" href={`/category/${category.slug}/`}>카테고리 설명 →</a></div><div class="grid grid-3">{items.map((dream)=><DreamCard dream={dream} categoryName={category.name} />)}</div></section>;
+        return <>
+          <section class="category-section" id={category.slug}><div class="section-head"><div><h2><span aria-hidden="true">{category.emoji}</span>{category.name}</h2><p>{category.description}</p></div><a class="text-link" href={`/category/${category.slug}/`}>카테고리 설명 →</a></div><div class="grid grid-3">{items.map((dream)=><DreamCard dream={dream} categoryName={category.name} categorySlug={category.slug} analyticsEvent="category_dream_click" />)}</div></section>
+          {index === 2 && <AdFitSlot placement="directory.mid" />}
+          {index === 5 && <AdFitSlot placement="directory.lower" />}
+        </>;
       })}
     </div>
   </section>
