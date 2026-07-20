@@ -1,0 +1,12 @@
+---
+const { dream, categoryName = '', featured = false } = Astro.props;
+---
+<a class:list={['dream-card', { featured }]} href={`/dream/${dream.slug}/`}>
+  <span class="dream-card-icon" aria-hidden="true">{dream.emoji}</span>
+  <span class="dream-card-body">
+    <span class="dream-card-meta">{categoryName}</span>
+    <strong>{dream.name} 꿈해몽</strong>
+    <span>{dream.summary}</span>
+  </span>
+  <span class="dream-card-arrow" aria-hidden="true">→</span>
+</a>

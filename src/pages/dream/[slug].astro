@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DreamCard from '../../components/DreamCard.astro';
+import dreams from '../../data/dreams.json';
+import categories from '../../data/categories.json';
+export function getStaticPaths(){ return dreams.map((dream)=>({params:{slug:dream.slug},props:{dream}})); }
+const { dream } = Astro.props;
+const category = categories.find((item)=>item.slug===dream.category);
+const related = dream.related.map((slug)=>dreams.find((item)=>item.slug===slug)).filter(Boolean);
+const title = `${dream.name} 꿈해몽: 상황별 의미와 돌아볼 질문 | 꿈결사전`;
+const description = `${dream.summary} 편안한 경우와 불안한 경우, 반복되는 상황별 의미와 현실에서 돌아볼 질문을 확인하세요.`;
+const faqs = [
+  {q:`${dream.name} 꿈은 무조건 좋은 꿈이나 나쁜 꿈인가요?`,a:`아닙니다. ${dream.name}이라는 상징만으로 길흉을 단정하기 어렵습니다. 꿈에서 느낀 감정, 행동, 최근 현실의 맥락을 함께 살펴보는 것이 좋습니다.`},
+  {q:`같은 ${dream.name} 꿈을 반복해서 꾸는 이유는 무엇인가요?`,a:'반복되는 꿈은 해결되지 않은 감정이나 계속 신경 쓰는 생활 패턴이 다시 떠오르는 경우가 있습니다. 장면과 감정을 기록해 공통점을 찾아보세요.'},
+  {q:'꿈해몽이 미래를 정확히 예측하나요?',a:'꿈해몽은 문화적·상징적 참고 콘텐츠입니다. 미래 예측이나 의료·심리 진단으로 사용할 수 없으며 중요한 결정은 현실의 정보와 전문가 조언을 기준으로 해야 합니다.'}
+];
+const jsonLd = [
+  {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
+    {'@type':'ListItem',position:1,name:'홈',item:new URL('/',Astro.site).href},
+    {'@type':'ListItem',position:2,name:'꿈 사전',item:new URL('/dream/',Astro.site).href},
+    {'@type':'ListItem',position:3,name:category.name,item:new URL(`/category/${category.slug}/`,Astro.site).href},
+    {'@type':'ListItem',position:4,name:`${dream.name} 꿈해몽`,item:Astro.url.href}
+  ]},
+  {'@context':'https://schema.org','@type':'Article',headline:`${dream.name} 꿈해몽`,description,mainEntityOfPage:Astro.url.href,inLanguage:'ko-KR',author:{'@type':'Organization',name:'꿈결사전 편집부'},publisher:{'@type':'Organization',name:'꿈결사전'}},
+  {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map((item)=>({'@type':'Question',name:item.q,acceptedAnswer:{'@type':'Answer',text:item.a}}))}
+];
+---
+<BaseLayout title={title} description={description} type="article" jsonLd={jsonLd}>
+  <div class="shell" data-dream-page data-slug={dream.slug} data-name={dream.name} data-emoji={dream.emoji}>
+    <nav class="breadcrumb" aria-label="현재 위치" style="padding-top:1.4rem"><a href="/">홈</a><span>›</span><a href="/dream/">꿈 사전</a><span>›</span><a href={`/category/${category.slug}/`}>{category.name}</a><span>›</span><span>{dream.name}</span></nav>
+    <section class="symbol-hero">
+      <div class="symbol-orb" aria-hidden="true">{dream.emoji}</div>
+      <div><span class="eyebrow">{category.name}</span><h1>{dream.name} 꿈해몽</h1><p>{dream.summary}</p><div class="button-row" style="margin-top:1rem"><button class="button secondary" type="button" data-bookmark aria-pressed="false"><span aria-hidden="true">☆</span><span data-bookmark-label>꿈 저장</span></button><button class="button ghost" type="button" data-share-page>공유</button></div></div>
+    </section>
+    <div class="content-layout" style="margin-top:1rem">
+      <article class="content-main">
+        <div class="summary-callout"><strong>핵심 관점</strong><br />{dream.meaning}</div>
+        <div class="interpret-grid">
+          <section class="interpret-card positive"><span>밝게 볼 수 있는 흐름</span><p>{dream.positive}</p></section>
+          <section class="interpret-card caution"><span>돌아볼 수 있는 긴장</span><p>{dream.caution}</p></section>
+        </div>
+        <section class="prose-card"><h2>{dream.name} 꿈 상황별 의미</h2><div class="scenario-list">{dream.scenarios.map((scenario)=><article class="scenario"><h3>{scenario.title}</h3><p>{scenario.text}</p></article>)}</div></section>
+        <section class="prose-card"><h2>현재 마음과 연결하는 질문</h2><ol class="question-list">{dream.questions.map((question)=><li>{question}</li>)}</ol><p class="note" style="margin-top:1rem">꿈을 떠올리는 일이 불편하거나 반복되는 악몽으로 일상에 지장이 있다면, 해몽에만 의존하지 말고 신뢰할 수 있는 사람이나 전문 상담기관과 상의하세요.</p></section>
+        <section class="prose-card"><h2>{dream.name} 꿈에 대해 자주 묻는 질문</h2>{faqs.map((item)=><details><summary>{item.q}</summary><p>{item.a}</p></details>)}</section>
+        <section class="prose-card"><h2>함께 살펴볼 꿈</h2><div class="grid grid-2">{related.map((item)=><DreamCard dream={item} categoryName={category.name} />)}</div></section>
+      </article>
+      <aside class="content-side">
+        <section class="card"><h2 class="side-title">기억을 남기는 순서</h2><ol style="margin:0;padding-left:1.2rem;color:var(--muted)"><li>가장 선명한 장면</li><li>꿈속에서 느낀 감정</li><li>내가 취한 행동</li><li>최근 현실의 변화</li></ol></section>
+        <section class="card"><h2 class="side-title">관련 카테고리</h2><a class="side-link" href={`/category/${category.slug}/`}><span>{category.emoji}</span><strong>{category.name} 전체 보기</strong></a><a class="side-link" href="/dream/"><span>☾</span><strong>72개 꿈 사전</strong></a></section>
+        <div class="note">이 페이지는 상징을 문화적·자기성찰 관점에서 정리한 참고 콘텐츠입니다. 미래를 예언하거나 질병을 진단하지 않습니다.</div>
+      </aside>
+    </div>
+  </div>
+  <script src="/js/dream-page.js" defer></script>
+</BaseLayout>

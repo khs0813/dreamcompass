@@ -1,0 +1,28 @@
+---
+const { compact = false, heading = '어떤 꿈이 기억나나요?' } = Astro.props;
+---
+<section class:list={['dream-search', { compact }]} id="dream-search" data-dream-search>
+  <div class="search-copy">
+    <span class="eyebrow">72개 핵심 상징 · 상황별 해석</span>
+    <h2>{heading}</h2>
+    {!compact && <p>꿈에 나온 대상이나 상황을 입력하세요. 이름과 비슷한 표현까지 기기 안에서 빠르게 찾습니다.</p>}
+  </div>
+  <form class="search-form" role="search" action="/" method="get" data-search-form>
+    <label class="sr-only" for={compact ? 'dream-query-compact' : 'dream-query'}>꿈 검색어</label>
+    <div class="search-input-wrap">
+      <span aria-hidden="true">⌕</span>
+      <input id={compact ? 'dream-query-compact' : 'dream-query'} name="q" type="search" inputmode="search" autocomplete="off" placeholder="예: 뱀, 이빨 빠지는 꿈, 바다" data-search-input />
+      <button class="search-clear" type="button" aria-label="검색어 지우기" data-search-clear hidden>×</button>
+    </div>
+    <div class="search-results" data-search-results hidden aria-live="polite"></div>
+    <button class="button primary" type="submit">꿈 찾기</button>
+  </form>
+  <div class="quick-links" aria-label="추천 검색어">
+    <button type="button" data-query="뱀">뱀</button>
+    <button type="button" data-query="이빨">이빨</button>
+    <button type="button" data-query="물">물</button>
+    <button type="button" data-query="돈">돈</button>
+    <button type="button" data-query="쫓기는 꿈">쫓김</button>
+  </div>
+</section>
+<script src="/js/dream-search.js" defer></script>

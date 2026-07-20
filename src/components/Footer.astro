@@ -1,0 +1,20 @@
+---
+import { siteConfig } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <a class="footer-brand" href="/">{siteConfig.name}</a>
+      <p>꿈의 의미를 하나로 단정하지 않고, 기억에 남은 장면과 현재 감정을 연결해 돌아볼 수 있도록 돕습니다.</p>
+      <p class="footer-note">꿈해몽은 문화적·상징적 참고 콘텐츠이며 미래 예측, 의료·심리 진단을 제공하지 않습니다.</p>
+    </div>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="/dream/">전체 꿈 사전</a>
+      <a href="/about/">서비스 소개</a>
+      <a href="/privacy/">개인정보 안내</a>
+      <button class="button small ghost" type="button" data-install hidden>홈 화면에 추가</button>
+    </nav>
+  </div>
+  <div class="shell footer-bottom">© {year} {siteConfig.name}. 브라우저 안에서 작동하는 무료 꿈해몽 검색 사전.</div>
+</footer>

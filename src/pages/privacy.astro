@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="개인정보와 브라우저 저장 안내 | 꿈결사전" description="꿈결사전의 localStorage 사용, 선택형 GA4, 저장 목록과 최근 본 꿈 데이터를 삭제하는 방법을 안내합니다.">
+  <header class="page-head"><div class="shell"><h1>개인정보와 저장 안내</h1><p>저장 목록과 최근 본 꿈은 기본적으로 서버가 아닌 현재 브라우저 안에서 처리됩니다.</p></div></header>
+  <article class="shell prose" style="padding-bottom:4rem"><h2>기기에 저장되는 항목</h2><ul><li>저장한 꿈해몽</li><li>최근 본 꿈 페이지</li></ul><p>이 데이터는 localStorage에 저장되며 같은 기기와 같은 브라우저에서만 사용할 수 있습니다. 브라우저 데이터 삭제, 시크릿 모드 종료, 기기 변경 시 사라질 수 있습니다.</p><h2>분석 도구</h2><p>운영자가 <code>PUBLIC_GA_ID</code> 환경변수를 설정한 경우에만 Google Analytics 4 스크립트가 포함됩니다. 사용하지 않으려면 값을 비워 두세요.</p><h2>삭제</h2><p>저장한 꿈은 저장 목록 페이지에서 비울 수 있습니다. 최근 본 꿈은 브라우저 데이터 삭제 시 함께 사라집니다.</p><h2>민감한 정보</h2><p>검색어에 주민등록번호, 계좌번호, 비밀번호, 건강정보처럼 민감한 개인정보를 입력하지 않는 것을 권장합니다.</p></article>
+</BaseLayout>
